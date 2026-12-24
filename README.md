@@ -66,7 +66,7 @@ The project follows a layered structure to separate responsibilities and make th
 1. Clone the repository:
 
    ```bash
-   git clone (https://github.com/zarqatanveer/Pharma-Track)
+   https://github.com/zarqatanveer/Pharma-Track
    ```
 
 2. Open the solution in Visual Studio.
