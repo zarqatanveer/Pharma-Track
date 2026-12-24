@@ -1,0 +1,16 @@
+# Build files
+bin/
+obj/
+.vs/
+
+# User-specific files
+*.user
+*.suo
+
+# Azure publishing credentials
+Properties/PublishProfiles/
+*.publishsettings
+
+# Environment secrets
+.env
+.env.*
