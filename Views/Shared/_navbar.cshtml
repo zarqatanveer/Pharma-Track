@@ -1,0 +1,71 @@
+﻿@{
+    var page = ViewContext.RouteData.Values["page"]?.ToString();
+    bool onLogin = string.Equals(page, "/Account/Login", StringComparison.OrdinalIgnoreCase);
+    bool onRegister = string.Equals(page, "/Account/Register", StringComparison.OrdinalIgnoreCase);
+    bool isPharmacist = User.IsInRole("Pharmacist");
+}
+<nav class="navbar navbar-expand-lg bg-white border-bottom">
+    <div class="@(isPharmacist ? "container-fluid px-4" : "container")">
+        <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+            <img src="~/images/pharmatrack_logo.png" alt="PharmaTrack" />
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav me-auto">
+                @if (!isPharmacist)
+                {
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Home" asp-action="Index">Home</a>
+                    </li>
+                }
+                @if (User.IsInRole("Cashier"))
+                {
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Sales" asp-action="Create">Sales</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Sales" asp-action="History">Sales History</a>
+                    </li>
+                }
+            </ul>
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <li class="nav-item">
+                        <span class="nav-link user-chip">
+                            @User.Identity.Name
+                            <span class="badge text-bg-secondary">
+                                @(isPharmacist ? "Pharmacist" : User.IsInRole("Cashier") ? "Cashier" : "")
+                            </span>
+                        </span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Account" asp-action="ChangePassword">Change password</a>
+                    </li>
+                    <li class="nav-item">
+                        <form asp-area="Identity" asp-page="/Account/Logout" method="post">
+                            <button type="submit" class="btn btn-outline-primary btn-sm">Logout</button>
+                        </form>
+                    </li>
+                }
+                else
+                {
+                    @if (!onLogin)
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="Identity" asp-page="/Account/Login">Login</a>
+                        </li>
+                    }
+                    @if (!onRegister)
+                    {
+                        <li class="nav-item">
+                            <a class="btn btn-primary btn-sm ms-lg-2" asp-area="Identity" asp-page="/Account/Register">Sign up</a>
+                        </li>
+                    }
+                }
+            </ul>
+        </div>
+    </div>
+</nav>

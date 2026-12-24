@@ -1,0 +1,39 @@
+﻿@model IEnumerable<Pharma_Track.Models.Supplier>
+@{
+    ViewData["Title"] = "Suppliers";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h2 mb-0">Suppliers</h1>
+        <a asp-action="Create" class="btn btn-primary">Add supplier</a>
+    </div>
+
+    <div class="login-card p-3">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead>
+                    <tr><th>Name</th><th>Phone</th><th>Address</th><th class="text-end">Actions</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var s in Model)
+                    {
+                        <tr>
+                            <td>@s.Name</td>
+                            <td>@(string.IsNullOrEmpty(s.Phone) ? "-" : s.Phone)</td>
+                            <td>@(string.IsNullOrEmpty(s.Address) ? "-" : s.Address)</td>
+                            <td class="text-end text-nowrap">
+                                <a asp-action="Edit" asp-route-id="@s.Id" class="btn btn-outline-primary btn-sm">Edit</a>
+                                <a asp-action="Delete" asp-route-id="@s.Id" class="btn btn-outline-danger btn-sm">Delete</a>
+                            </td>
+                        </tr>
+                    }
+                    @if (!Model.Any())
+                    {
+                        <tr><td colspan="4" class="text-center text-muted py-4">No suppliers yet.</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,74 @@
+﻿@model Pharma_Track.ViewModels.Sales.InvoiceViewModel
+@{
+    ViewData["Title"] = "Invoice " + Model.InvoiceNumber;
+}
+
+<div class="container mt-4">
+    <div class="card p-4">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+            <div>
+                <h2 class="mb-1">PharmaTrack</h2>
+                <div class="text-muted-custom">Sales invoice</div>
+            </div>
+            <div class="text-end">
+                <h4 class="mb-1">@Model.InvoiceNumber</h4>
+                <div>@Model.SaleDate.ToString("dd MMM yyyy, hh:mm tt")</div>
+                <div class="text-muted-custom">Cashier: @Model.CashierName</div>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Medicine</th>
+                        <th class="text-end">Qty</th>
+                        <th class="text-end">Unit price</th>
+                        <th class="text-end">Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var line in Model.Lines)
+                    {
+                        <tr>
+                            <td>
+                                @line.MedicineName
+                                <div class="text-muted-custom small">
+                                    Supplied from:
+                                    @string.Join("; ", line.Batches.Select(b =>
+                                        $"batch {b.BatchNumber} (exp {b.ExpiryDate:dd MMM yyyy}) x {b.QuantityTaken}"))
+                                </div>
+                            </td>
+                            <td class="text-end">@line.Quantity</td>
+                            <td class="text-end">Rs @line.UnitPrice.ToString("N2")</td>
+                            <td class="text-end">Rs @line.LineTotal.ToString("N2")</td>
+                        </tr>
+                    }
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <th colspan="3" class="text-end">Subtotal</th>
+                        <th class="text-end">Rs @Model.Subtotal.ToString("N2")</th>
+                    </tr>
+                    <tr>
+                        <th colspan="3" class="text-end">Discount (@Model.DiscountPercent.ToString("0.##")%)</th>
+                        <th class="text-end">- Rs @Model.DiscountAmount.ToString("N2")</th>
+                    </tr>
+                    <tr>
+                        <th colspan="3" class="text-end fs-5">Total</th>
+                        <th class="text-end fs-5">Rs @Model.TotalAmount.ToString("N2")</th>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+
+        <div class="d-flex gap-2 no-print">
+            <button type="button" class="btn btn-primary" onclick="window.print()">Print invoice</button>
+            @if (User.IsInRole("Cashier"))
+            {
+                <a asp-action="Create" class="btn btn-outline-secondary">New sale</a>
+            }
+            <a asp-action="History" class="btn btn-outline-secondary">Sales history</a>
+        </div>
+    </div>
+</div>

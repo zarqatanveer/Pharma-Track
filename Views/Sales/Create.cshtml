@@ -1,0 +1,131 @@
+﻿@model Pharma_Track.ViewModels.Sales.SaleCreateViewModel
+@{
+    ViewData["Title"] = "New sale";
+}
+<div class="container mt-4">
+<h2 class="mb-3">New sale</h2>
+
+<div class="row g-4">
+    <!-- Left: find medicines -->
+    <div class="col-lg-7">
+        <div class="card p-3 h-100">
+            <h5>Find medicine</h5>
+
+            <form method="get" asp-action="Create" class="d-flex gap-2 mb-3">
+                <input type="text" name="search" value="@Model.Search" class="form-control"
+                       placeholder="Search by name or generic name" />
+                <button type="submit" class="btn btn-primary">Search</button>
+                @if (!string.IsNullOrWhiteSpace(Model.Search))
+                {
+                    <a asp-action="Create" class="btn btn-outline-secondary">Clear</a>
+                }
+            </form>
+
+            @if (Model.Results.Count == 0)
+            {
+                <p class="text-muted-custom mb-0">No medicines with available stock found.</p>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead>
+                            <tr>
+                                <th>Medicine</th>
+                                <th class="text-end">Price</th>
+                                <th class="text-end">Stock</th>
+                                <th style="width:200px"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var m in Model.Results)
+                            {
+                                <tr>
+                                    <td>@m.Name</td>
+                                    <td class="text-end">Rs @m.Price.ToString("N2")</td>
+                                    <td class="text-end">@m.Stock</td>
+                                    <td>
+                                        <form method="post" asp-action="AddToCart" class="d-flex gap-1">
+                                            <input type="hidden" name="medicineId" value="@m.Id" />
+                                            <input type="hidden" name="search" value="@Model.Search" />
+                                            <input type="number" name="quantity" value="1" min="1" max="@m.Stock"
+                                                   class="form-control form-control-sm" style="width:80px" />
+                                            <button type="submit" class="btn btn-sm btn-primary">Add</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- Right: cart -->
+    <div class="col-lg-5">
+        <div class="card p-3 h-100">
+            <h5>Cart</h5>
+
+            @if (Model.Cart.Count == 0)
+            {
+                <p class="text-muted-custom mb-0">The cart is empty.</p>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead>
+                            <tr>
+                                <th>Medicine</th>
+                                <th class="text-end">Qty</th>
+                                <th class="text-end">Total</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var c in Model.Cart)
+                            {
+                                <tr>
+                                    <td>
+                                        @c.Name
+                                        <div class="text-muted-custom small">Rs @c.UnitPrice.ToString("N2") each</div>
+                                    </td>
+                                    <td class="text-end">@c.Quantity</td>
+                                    <td class="text-end">Rs @c.LineTotal.ToString("N2")</td>
+                                    <td class="text-end">
+                                        <form method="post" asp-action="RemoveFromCart">
+                                            <input type="hidden" name="medicineId" value="@c.MedicineId" />
+                                            <input type="hidden" name="search" value="@Model.Search" />
+                                            <button type="submit" class="btn btn-sm btn-outline-danger">Remove</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <th colspan="2" class="text-end">Subtotal</th>
+                                <th class="text-end">Rs @Model.Subtotal.ToString("N2")</th>
+                                <th></th>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+
+                <form method="post" asp-action="Complete">
+                                        <div class="mb-3">
+                        <label for="discountPercent" class="form-label">Discount (%)</label>
+                        <input type="number" id="discountPercent" name="discountPercent"
+                               value="0" min="0"
+                               max="@Model.MaxDiscountPercent.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)"
+                               step="0.01" class="form-control" />
+                        <div class="form-text">Your discount limit is @Model.MaxDiscountPercent.ToString("0.##")%. The final total is calculated when the sale is completed.</div>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Complete sale</button>
+                </form>
+            }
+        </div>
+    </div>
+</div>
+</div>

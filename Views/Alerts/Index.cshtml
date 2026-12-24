@@ -1,0 +1,118 @@
+﻿@model Pharma_Track.ViewModels.Alerts.AlertsViewModel
+@{
+    ViewData["Title"] = "Alerts";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-3">Alerts</h2>
+
+    <!-- Expired -->
+    <div class="card p-3 mb-4">
+        <h5>Expired batches <span class="badge-bad">@Model.Expired.Count</span></h5>
+        <p class="text-muted-custom small">Expired stock is never sold. Remove it from the shelf.</p>
+        @if (!Model.Expired.Any())
+        {
+            <p class="mb-0">No expired batches with stock left.</p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead><tr>
+                        <th>Medicine</th><th>Batch</th><th>Expired on</th>
+                        <th class="text-end">Qty left</th><th>Status</th>
+                    </tr></thead>
+                    <tbody>
+                    @foreach (var b in Model.Expired)
+                    {
+                        <tr>
+                            <td>@b.MedicineName</td>
+                            <td>@b.BatchNumber</td>
+                            <td>@b.ExpiryDate.ToString("dd MMM yyyy")</td>
+                            <td class="text-end">@b.QuantityRemaining</td>
+                            <td><span class="badge-bad">Expired @(-b.DaysLeft) days ago</span></td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+
+    <!-- Expiring soon -->
+    <div class="card p-3 mb-4">
+        <h5>Expiring within 60 days <span class="badge-warn">@Model.ExpiringSoon.Count</span></h5>
+        @if (!Model.ExpiringSoon.Any())
+        {
+            <p class="mb-0">Nothing is expiring in the next 60 days.</p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead><tr>
+                        <th>Medicine</th><th>Batch</th><th>Expires on</th>
+                        <th class="text-end">Qty left</th><th>Status</th>
+                    </tr></thead>
+                    <tbody>
+                    @foreach (var b in Model.ExpiringSoon)
+                    {
+                        <tr>
+                            <td>@b.MedicineName</td>
+                            <td>@b.BatchNumber</td>
+                            <td>@b.ExpiryDate.ToString("dd MMM yyyy")</td>
+                            <td class="text-end">@b.QuantityRemaining</td>
+                            <td>
+                                <span class="@(b.DaysLeft <= 30 ? "badge-bad" : "badge-warn")">
+                                    @(b.DaysLeft == 0 ? "Expires today" : $"{b.DaysLeft} days left")
+                                </span>
+                            </td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+
+    <!-- Low stock -->
+    <div class="card p-3 mb-4">
+        <h5>Low stock <span class="badge-warn">@Model.LowStock.Count</span></h5>
+        <p class="text-muted-custom small">Stock counts non-expired batches only.</p>
+        @if (!Model.LowStock.Any())
+        {
+            <p class="mb-0">All medicines are above their reorder level.</p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead><tr>
+                        <th>Medicine</th><th class="text-end">Stock</th>
+                        <th class="text-end">Reorder level</th><th></th>
+                    </tr></thead>
+                    <tbody>
+                    @foreach (var m in Model.LowStock)
+                    {
+                        <tr>
+                            <td>@m.Name</td>
+                            <td class="text-end">@m.Stock</td>
+                            <td class="text-end">@m.ReorderLevel</td>
+                            <td>
+                                @if (m.Stock == 0)
+                                {
+                                    <span class="badge-bad">Out of stock</span>
+                                }
+                                else
+                                {
+                                    <span class="badge-warn">Low</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>

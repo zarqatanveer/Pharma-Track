@@ -1,0 +1,90 @@
+﻿@model Pharma_Track.ViewModels.Dashboard.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-3">Dashboard</h2>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-6 col-xl-3">
+            <div class="card p-3 h-100">
+                <div class="text-muted-custom">Today's sales</div>
+                <div class="stat-value" data-live="todayTotal">Rs @Model.Summary.TodaySalesTotal.ToString("N2")</div>
+                <div class="text-muted-custom small"><span data-live="todayCount">@Model.Summary.TodaySalesCount</span> invoice(s)</div>
+            </div>
+        </div>
+        <div class="col-md-6 col-xl-3">
+            <div class="card p-3 h-100">
+                <div class="text-muted-custom">Low / out of stock</div>
+                <div class="stat-value" data-live="lowStock">@Model.LowStockCount</div>
+                <a asp-controller="Alerts" asp-action="Index" class="small">View alerts</a>
+            </div>
+        </div>
+        <div class="col-md-6 col-xl-3">
+            <div class="card p-3 h-100">
+                <div class="text-muted-custom">Expiring within 60 days</div>
+                <div class="stat-value" data-live="expiring">@Model.ExpiringSoonCount</div>
+                @if (Model.ExpiredCount > 0)
+                {
+                    <div class="small"><span class="badge-bad">@Model.ExpiredCount expired batch(es)</span></div>
+                }
+            </div>
+        </div>
+        <div class="col-md-6 col-xl-3">
+            <div class="card p-3 h-100">
+                <div class="text-muted-custom">Active medicines</div>
+                <div class="stat-value">@Model.Summary.TotalMedicines</div>
+                <a asp-controller="Medicines" asp-action="Index" class="small">View medicines</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="card p-3">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <h5 class="mb-0">Needs attention</h5>
+            <a asp-controller="Alerts" asp-action="Index" class="btn btn-sm btn-outline-primary">All alerts</a>
+        </div>
+
+        @if (!Model.Alerts.Expired.Any() && !Model.Alerts.ExpiringSoon.Any() && !Model.Alerts.LowStock.Any())
+        {
+            <p class="mb-0">Everything looks fine. Nothing needs attention.</p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <tbody>
+                    @foreach (var b in Model.Alerts.Expired.Take(5))
+                    {
+                        <tr>
+                            <td><span class="badge-bad">Expired</span></td>
+                            <td>@b.MedicineName, batch @b.BatchNumber</td>
+                            <td class="text-end">@b.QuantityRemaining left</td>
+                        </tr>
+                    }
+                    @foreach (var b in Model.Alerts.ExpiringSoon.Where(x => x.DaysLeft <= 30).Take(5))
+                    {
+                        <tr>
+                            <td><span class="badge-bad">@b.DaysLeft days</span></td>
+                            <td>@b.MedicineName, batch @b.BatchNumber</td>
+                            <td class="text-end">@b.QuantityRemaining left</td>
+                        </tr>
+                    }
+                    @foreach (var m in Model.Alerts.LowStock.Take(5))
+                    {
+                        <tr>
+                            <td>
+                                @if (m.Stock == 0) { <span class="badge-bad">Out of stock</span> }
+                                else { <span class="badge-warn">Low</span> }
+                            </td>
+                            <td>@m.Name</td>
+                            <td class="text-end">@m.Stock / reorder at @m.ReorderLevel</td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>

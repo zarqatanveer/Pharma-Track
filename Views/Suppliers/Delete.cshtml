@@ -1,0 +1,31 @@
+﻿@model Pharma_Track.Models.Supplier
+@{
+    ViewData["Title"] = "Delete supplier";
+    bool inUse = ViewBag.InUse == true;
+}
+
+<div class="container py-4">
+    <div class="row">
+        <div class="col-md-6 col-lg-5">
+            <div class="login-card p-4 shadow-sm">
+                <h1 class="h2 mb-3">Delete Supplier</h1>
+
+                @if (inUse)
+                {
+                    <div class="alert alert-warning">
+                        <strong>@Model.Name</strong> has purchases, so it can't be deleted.
+                    </div>
+                    <a asp-action="Index" class="btn btn-primary">Back to list</a>
+                }
+                else
+                {
+                    <p>Are you sure you want to delete <strong>@Model.Name</strong>?</p>
+                    <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+                        <button type="submit" class="btn btn-danger">Yes, delete</button>
+                        <a asp-action="Index" class="btn btn-outline-primary ms-2">Cancel</a>
+                    </form>
+                }
+            </div>
+        </div>
+    </div>
+</div>

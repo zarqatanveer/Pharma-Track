@@ -1,0 +1,6 @@
+﻿@model Pharma_Track.ViewModels.Alerts.AlertCountViewModel
+
+@if (Model.Total > 0)
+{
+    <span class="@(Model.HasUrgent ? "badge-bad" : "badge-warn")">@Model.Total</span>
+}

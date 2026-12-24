@@ -1,0 +1,56 @@
+﻿@{
+    Layout = "_Layout";
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    string Active(params string[] names) =>
+        names.Contains(controller, StringComparer.OrdinalIgnoreCase) ? "active" : "";
+}
+
+<div class="app-shell">
+    <div class="live-status">
+        <span id="live-dot" class="live-dot"></span><span id="live-text">Connecting...</span>
+    </div>
+    <aside class="sidebar">
+        <div class="side-heading">Overview</div>
+        <ul class="nav flex-column mb-3">
+            <li><a class="side-link @Active("Dashboard")" asp-controller="Dashboard" asp-action="Index">Dashboard</a></li>
+            <li>
+                <a class="side-link d-flex justify-content-between align-items-center @Active("Alerts")" asp-controller="Alerts" asp-action="Index">
+                    Alerts @await Component.InvokeAsync("AlertCount")
+                </a>
+            </li>
+        </ul>
+
+        <div class="side-heading">Inventory</div>
+        <ul class="nav flex-column mb-3">
+            <li><a class="side-link @Active("Medicines")" asp-controller="Medicines" asp-action="Index">Medicines</a></li>
+            <li><a class="side-link @Active("Categories")" asp-controller="Categories" asp-action="Index">Categories</a></li>
+            <li><a class="side-link @Active("Suppliers")" asp-controller="Suppliers" asp-action="Index">Suppliers</a></li>
+            <li><a class="side-link @Active("Purchases")" asp-controller="Purchases" asp-action="Index">Purchases</a></li>
+            <li><a class="side-link @Active("Stock")" asp-controller="Stock" asp-action="Index">Stock</a></li>
+        </ul>
+
+        <div class="side-heading">Sales</div>
+        <ul class="nav flex-column mb-3">
+            <li><a class="side-link @Active("Sales")" asp-controller="Sales" asp-action="History">Sales history</a></li>
+        </ul>
+
+        <div class="side-heading">Admin</div>
+        <ul class="nav flex-column">
+            <li><a class="side-link @Active("Users")" asp-controller="Users" asp-action="Index">Users</a></li>
+        </ul>
+    </aside>
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" id="live-toasts"></div>
+    <div class="app-main">
+        @RenderBody()
+    </div>
+</div>
+
+@section Styles {
+    @await RenderSectionAsync("Styles", required: false)
+}
+
+@section Scripts {
+    <script src="~/lib/microsoft/signalr/dist/browser/signalr.min.js"></script>
+    <script src="~/js/live.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+}

@@ -1,0 +1,40 @@
+﻿@model Pharma_Track.ViewModels.Purchases.PurchaseLineRowViewModel
+@{
+    var l = Model.Line;
+    var p = $"Lines[{Model.Index}]";
+    var inv = System.Globalization.CultureInfo.InvariantCulture;
+}
+<tr class="line-row">
+    <td class="line-no text-muted-custom"></td>
+    <td style="min-width: 230px;">
+        <select name="@(p).MedicineId" class="form-select form-select-sm" required>
+            <option value="">Select medicine</option>
+            @foreach (var m in Model.Medicines)
+            {
+                <option value="@m.Value" selected="@(m.Value == l.MedicineId.ToString())">@m.Text</option>
+            }
+        </select>
+    </td>
+    <td style="min-width: 120px;">
+        <input name="@(p).BatchNumber" value="@l.BatchNumber" class="form-control form-control-sm"
+               maxlength="30" placeholder="e.g. B-101" required />
+    </td>
+    <td style="min-width: 150px;">
+        <input name="@(p).ExpiryDate" type="date" value="@(l.ExpiryDate?.ToString("yyyy-MM-dd"))"
+               class="form-control form-control-sm" required />
+    </td>
+    <td style="min-width: 90px;">
+        <input name="@(p).Quantity" type="number" min="1" step="1"
+               value="@(l.Quantity > 0 ? l.Quantity.ToString() : "")"
+               class="form-control form-control-sm line-qty" required />
+    </td>
+    <td style="min-width: 110px;">
+        <input name="@(p).CostPrice" type="number" min="0.01" step="0.01"
+               value="@(l.CostPrice > 0 ? l.CostPrice.ToString("0.00", inv) : "")"
+               class="form-control form-control-sm line-cost" required />
+    </td>
+    <td class="text-end text-nowrap">Rs <span class="line-total">0.00</span></td>
+    <td class="text-end">
+        <button type="button" class="btn btn-outline-danger btn-sm remove-line" title="Remove line">&times;</button>
+    </td>
+</tr>

@@ -1,0 +1,66 @@
+@page
+@model RegisterModel
+@{
+    ViewData["Title"] = "Sign up";
+}
+
+<div class="container py-5">
+    <div class="row align-items-center">
+        <div class="col-md-5">
+            <div class="login-card p-4 shadow-sm">
+                <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post">
+                    <h1 class="h2 mb-2">Create account</h1>
+                    <p class="text-muted-custom mb-4">Join PharmaTrack to start working.</p>
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3" role="alert"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Input.FullName" class="form-label fw-semibold"></label>
+                        <input asp-for="Input.FullName" class="form-control" placeholder="Your full name" autocomplete="name" />
+                        <span asp-validation-for="Input.FullName" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Input.Email" class="form-label fw-semibold"></label>
+                        <input asp-for="Input.Email" class="form-control" />
+                        <span asp-validation-for="Input.Email" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Input.Password" class="form-label fw-semibold"></label>
+                        <div class="password-field">
+                            <input asp-for="Input.Password" class="form-control" />
+                            <partial name="_PasswordToggle" />
+                        </div>
+                        <span asp-validation-for="Input.Password" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Input.ConfirmPassword" class="form-label fw-semibold"></label>
+                        <div class="password-field">
+                            <input asp-for="Input.ConfirmPassword" class="form-control" placeholder="Re-enter your password" autocomplete="new-password" />
+                            <partial name="_PasswordToggle" />
+                        </div>
+                        <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
+                    </div>
+
+                    <div class="role-note mb-3">
+                        New accounts start with Cashier access. A Pharmacist can change your role later.
+                    </div>
+
+                    <button id="registerSubmit" type="submit" class="btn btn-primary w-100">Create account</button>
+
+                    <p class="text-center mt-3 mb-0">
+                        Already have an account? <a asp-page="./Login" asp-route-returnUrl="@Model.ReturnUrl">Login</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+        <div class="col-md-7 d-none d-md-flex align-items-center justify-content-center">
+            <img src="~/images/register.svg" alt="" class="auth-art auth-art-portrait" />
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

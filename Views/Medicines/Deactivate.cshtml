@@ -1,0 +1,23 @@
+﻿@model Pharma_Track.Models.Medicine
+@{
+    ViewData["Title"] = "Deactivate medicine";
+}
+
+<div class="container py-4">
+    <div class="row">
+        <div class="col-md-7 col-lg-5">
+            <div class="login-card p-4 shadow-sm">
+                <h1 class="h2 mb-3">Deactivate medicine</h1>
+                <p>Deactivate <strong>@Model.Name</strong>?</p>
+                <p class="text-muted-custom">
+                    It will no longer appear when you sell or purchase medicines.
+                    Its stock and sales history are kept, and you can activate it again at any time.
+                </p>
+                <form asp-action="Deactivate" asp-route-id="@Model.Id" method="post">
+                    <button type="submit" class="btn btn-danger">Yes, deactivate</button>
+                    <a asp-action="Index" class="btn btn-outline-primary ms-2">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

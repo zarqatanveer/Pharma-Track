@@ -1,0 +1,117 @@
+﻿@model Pharma_Track.ViewModels.Stock.StockIndexViewModel
+@using Pharma_Track.ViewModels.Shared
+@{
+    ViewData["Title"] = "Stock";
+
+    var list = Model.Rows;
+    int from = list.TotalCount == 0 ? 0 : (list.Page - 1) * list.PageSize + 1;
+    int to = from == 0 ? 0 : from + list.Items.Count - 1;
+
+    var route = new Dictionary<string, string> { ["status"] = Model.Status };
+    if (!string.IsNullOrEmpty(Model.Search)) route["search"] = Model.Search;
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h2 mb-0">Stock by batch</h1>
+        <a asp-controller="Purchases" asp-action="Create" class="btn btn-primary">New purchase</a>
+    </div>
+
+    <div class="row g-3 mb-3">
+        <div class="col-md-4">
+            <div class="login-card p-3">
+                <div class="small text-muted-custom">Batches in stock</div>
+                <div class="fs-3 fw-semibold">@Model.Summary.InStock</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="login-card p-3">
+                <div class="small text-muted-custom">Expiring within 60 days</div>
+                <div class="fs-3 fw-semibold">@Model.Summary.ExpiringSoon</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="login-card p-3">
+                <div class="small text-muted-custom">Expired, still in stock</div>
+                <div class="fs-3 fw-semibold">@Model.Summary.Expired</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="login-card p-3 mb-3">
+        <form method="get" asp-action="Index" class="row g-2 align-items-end">
+            <div class="col-md-5">
+                <label for="search" class="form-label fw-semibold mb-1">Search</label>
+                <input id="search" name="search" value="@Model.Search" class="form-control"
+                       placeholder="Medicine, generic name or batch number" />
+            </div>
+            <div class="col-md-4">
+                <label for="status" class="form-label fw-semibold mb-1">Show</label>
+                <select id="status" name="status" class="form-select">
+                    <option value="available" selected="@(Model.Status == "available")">Available (in stock)</option>
+                    <option value="expiring"  selected="@(Model.Status == "expiring")">Expiring within 60 days</option>
+                    <option value="expired"   selected="@(Model.Status == "expired")">Expired (still in stock)</option>
+                    <option value="empty"     selected="@(Model.Status == "empty")">Empty batches</option>
+                    <option value="all"       selected="@(Model.Status == "all")">All batches</option>
+                </select>
+            </div>
+            <div class="col-md-3 d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Filter</button>
+                <a asp-action="Index" class="btn btn-outline-primary">Reset</a>
+            </div>
+        </form>
+    </div>
+
+    <div class="login-card p-3">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Medicine</th><th>Batch</th><th>Expiry</th>
+                        <th class="text-end">Remaining</th><th class="text-end">Cost</th>
+                        <th>Status</th><th class="text-end">Purchase</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var r in list.Items)
+                    {
+                        <tr>
+                            <td>@r.MedicineName</td>
+                            <td>@r.BatchNumber</td>
+                            <td>@r.ExpiryDate.ToString("dd MMM yyyy")</td>
+                            <td class="text-end">@r.QuantityRemaining <span class="text-muted-custom small">/ @r.QuantityPurchased</span></td>
+                            <td class="text-end">Rs @r.CostPrice.ToString("N2")</td>
+                            <td>
+                                @if (r.QuantityRemaining == 0)
+                                {
+                                    <span class="badge text-bg-secondary">Empty</span>
+                                }
+                                else
+                                {
+                                    <partial name="_ExpiryBadge" model="r.ExpiryDate" />
+                                    @if (r.SellsFirst)
+                                    {
+                                        <span class="badge badge-first ms-1">Sells first</span>
+                                    }
+                                }
+                            </td>
+                            <td class="text-end">
+                                <a asp-controller="Purchases" asp-action="Details" asp-route-id="@r.PurchaseId"
+                                   class="btn btn-outline-primary btn-sm">#@r.PurchaseId</a>
+                            </td>
+                        </tr>
+                    }
+                    @if (!list.Items.Any())
+                    {
+                        <tr><td colspan="7" class="text-center text-muted py-4">No batches found.</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 mt-3">
+            <div class="small text-muted-custom">Showing @from–@to of @list.TotalCount</div>
+            <partial name="_Pager" model="@(new PagerViewModel { Page = list.Page, TotalPages = list.TotalPages, Route = route })" />
+        </div>
+    </div>
+</div>

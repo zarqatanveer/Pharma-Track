@@ -1,0 +1,2 @@
+﻿INSERT INTO Batches (MedicineId, PurchaseId, BatchNumber, ExpiryDate, QuantityPurchased, QuantityRemaining, CostPrice)
+VALUES (<id>, <purchaseId>, 'OLD-1', DATEADD(day, -5, CAST(GETDATE() AS date)), 10, 10, 2);

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="../PharmaTrack.Tests/PharmaTrack.Tests.csproj" Id="691e8dc4-cd51-482c-9323-0774f0ed5c15" />
+  <Project Path="Pharma Track.csproj" />
+</Solution>

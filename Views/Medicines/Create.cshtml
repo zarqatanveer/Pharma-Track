@@ -1,0 +1,25 @@
+﻿@model Pharma_Track.ViewModels.Medicines.MedicineFormViewModel
+@{
+    ViewData["Title"] = "Add medicine";
+}
+
+<div class="container py-4">
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="login-card p-4 shadow-sm">
+                <h1 class="h2 mb-4">Add medicine</h1>
+                <form asp-action="Create" method="post">
+                    <partial name="_MedicineForm" model="Model" />
+                    <div class="mt-4">
+                        <button type="submit" class="btn btn-primary">Save</button>
+                        <a asp-action="Index" class="btn btn-outline-primary ms-2">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

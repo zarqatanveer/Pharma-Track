@@ -1,0 +1,54 @@
+﻿@model Pharma_Track.ViewModels.Shared.PagedList<Pharma_Track.ViewModels.Purchases.PurchaseListItemViewModel>
+@using Pharma_Track.ViewModels.Shared
+@{
+    ViewData["Title"] = "Purchases";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h2 mb-0">Purchases</h1>
+        <a asp-action="Create" class="btn btn-primary">New purchase</a>
+    </div>
+
+    <div class="login-card p-3">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Date</th>
+                        <th>Supplier</th>
+                        <th class="text-end">Batches</th>
+                        <th class="text-end">Total</th>
+                        <th>Recorded by</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var p in Model.Items)
+                    {
+                        <tr>
+                            <td>@p.Id</td>
+                            <td>@p.PurchaseDate.ToString("dd MMM yyyy")</td>
+                            <td>@p.SupplierName</td>
+                            <td class="text-end">@p.LineCount</td>
+                            <td class="text-end">Rs @p.TotalCost.ToString("N2")</td>
+                            <td>@p.RecordedBy</td>
+                            <td class="text-end">
+                                <a asp-action="Details" asp-route-id="@p.Id" class="btn btn-outline-primary btn-sm">Details</a>
+                            </td>
+                        </tr>
+                    }
+                    @if (!Model.Items.Any())
+                    {
+                        <tr><td colspan="7" class="text-center text-muted py-4">No purchases yet.</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="d-flex justify-content-end mt-3">
+            <partial name="_Pager" model="@(new PagerViewModel { Page = Model.Page, TotalPages = Model.TotalPages })" />
+        </div>
+    </div>
+</div>

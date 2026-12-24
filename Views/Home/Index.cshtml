@@ -1,0 +1,118 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" />
+
+<div class="pt-home">
+
+    <section class="pt-hero">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <h1>Never sell or lose expired medicine again.</h1>
+                    <p class="pt-lead">
+                        PharmaTrack tracks your stock batch by batch, sells the earliest-expiring
+                        stock first and warns you before medicine runs out or expires.
+                    </p>
+                    <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-primary btn-lg me-2">Get started</a>
+                    <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-outline-primary btn-lg">Login</a>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="pt-shelf">
+                        <div class="pt-shelf-title">
+                            <strong>Your stock, by expiry date</strong>
+                            <span>Example</span>
+                        </div>
+                        <ul>
+                            <li class="pt-batch is-expired">
+                                <div><strong>Cough syrup</strong><span>Batch CS-088, expired</span></div>
+                                <b>Blocked</b>
+                            </li>
+                            <li class="pt-batch is-soon">
+                                <div><strong>Paracetamol</strong><span>Batch PA-102, 24 days left</span></div>
+                                <b>Sells first</b>
+                            </li>
+                            <li class="pt-batch is-watch">
+                                <div><strong>Amoxicillin</strong><span>Batch AM-311, 52 days left</span></div>
+                                <b>Watch</b>
+                            </li>
+                            <li class="pt-batch is-safe">
+                                <div><strong>Paracetamol</strong><span>Batch PA-140, 210 days left</span></div>
+                                <b>Sells next</b>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pt-section pt-light">
+        <div class="container">
+            <div class="row align-items-center g-4">
+                <div class="col-md-3 text-center">
+                    <img src="~/images/capsule.svg" alt="" class="pt-capsule" loading="lazy" />
+                </div>
+                <div class="col-md-9">
+                    <h2>Catch expiry before it costs you</h2>
+                    <ul class="pt-points">
+                        <li>Every delivery is saved as its own batch with its own expiry date.</li>
+                        <li>You get warnings for medicine expiring within 30 and 60 days.</li>
+                        <li>Expired batches are blocked from being sold.</li>
+                        <li>Low-stock alerts appear when a medicine reaches its reorder level.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pt-section">
+        <div class="container">
+            <h2 class="text-center mb-5">How it works</h2>
+            <ol class="pt-steps">
+                <li>
+                    <h3>Add stock</h3>
+                    <p>The pharmacist records each purchase with its batch number and expiry date.</p>
+                </li>
+                <li>
+                    <h3>Sell</h3>
+                    <p>The cashier bills the customer and the system picks the right batch.</p>
+                </li>
+                <li>
+                    <h3>Stay informed</h3>
+                    <p>The dashboard and alerts show what needs attention.</p>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <section class="pt-section pt-light">
+        <div class="container">
+            <h2 class="text-center mb-4">Built for your whole team</h2>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="pt-role">
+                        <h3>Pharmacist</h3>
+                        <p>Manages medicines, suppliers, purchases, stock, alerts and staff accounts.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="pt-role pt-role-cashier">
+                        <h3>Cashier</h3>
+                        <p>Creates sales and prints invoices, without touching stock or prices.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pt-cta">
+        <div class="container text-center">
+            <h2>Ready to take control of your stock?</h2>
+            <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-lg pt-cta-btn">Get started</a>
+        </div>
+    </section>
+
+</div>

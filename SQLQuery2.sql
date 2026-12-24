@@ -1,0 +1,1 @@
+﻿DELETE FROM Batches WHERE BatchNumber = 'OLD-1';

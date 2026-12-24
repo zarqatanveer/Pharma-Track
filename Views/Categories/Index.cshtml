@@ -1,0 +1,36 @@
+﻿@model IEnumerable<Pharma_Track.Models.Category>
+@{
+    ViewData["Title"] = "Categories";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h2 mb-0">Categories</h1>
+        <a asp-action="Create" class="btn btn-primary">Add category</a>
+    </div>
+
+    <div class="login-card p-3">
+        <table class="table align-middle mb-0">
+            <thead>
+                <tr><th>#</th><th>Name</th><th class="text-end">Actions</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var c in Model)
+                {
+                    <tr>
+                        <td>@c.Id</td>
+                        <td>@c.Name</td>
+                        <td class="text-end">
+                            <a asp-action="Edit" asp-route-id="@c.Id" class="btn btn-outline-primary btn-sm">Edit</a>
+                            <a asp-action="Delete" asp-route-id="@c.Id" class="btn btn-outline-danger btn-sm">Delete</a>
+                        </td>
+                    </tr>
+                }
+                @if (!Model.Any())
+                {
+                    <tr><td colspan="3" class="text-center text-muted py-4">No categories yet.</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

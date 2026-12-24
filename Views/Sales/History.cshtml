@@ -1,0 +1,77 @@
+﻿@model Pharma_Track.ViewModels.Sales.SaleHistoryViewModel
+@using Pharma_Track.ViewModels.Shared
+@{
+    ViewData["Title"] = "Sales history";
+    var dateText = Model.Date?.ToString("yyyy-MM-dd");
+
+    var route = new Dictionary<string, string>();
+    if (!string.IsNullOrWhiteSpace(Model.Search)) route["search"] = Model.Search.Trim();
+    if (!string.IsNullOrEmpty(dateText)) route["date"] = dateText;
+
+    var pager = new PagerViewModel
+    {
+        Page = Model.Sales.Page,
+        TotalPages = Model.Sales.TotalPages,
+        Action = "History",
+        Route = route
+    };
+}
+
+<div class="container mt-4">
+    <h2 class="mb-3">Sales history</h2>
+
+    <div class="card p-3">
+        <form method="get" asp-action="History" class="row g-2 mb-3">
+            <div class="col-md-5">
+                <input type="text" name="search" value="@Model.Search" class="form-control"
+                       placeholder="Invoice number, e.g. INV-1002" />
+            </div>
+            <div class="col-md-3">
+                <input type="date" name="date" value="@dateText" class="form-control" />
+            </div>
+            <div class="col-md-4 d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Filter</button>
+                <a asp-action="History" class="btn btn-outline-secondary">Clear</a>
+            </div>
+        </form>
+
+        @if (!Model.Sales.Items.Any())
+        {
+            <p class="text-muted-custom mb-0">No sales found.</p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Invoice</th>
+                            <th>Date</th>
+                            <th>Cashier</th>
+                            <th class="text-end">Items</th>
+                            <th class="text-end">Total</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var s in Model.Sales.Items)
+                    {
+                        <tr>
+                            <td>@s.InvoiceNumber</td>
+                            <td>@s.SaleDate.ToString("dd MMM yyyy, hh:mm tt")</td>
+                            <td>@s.CashierName</td>
+                            <td class="text-end">@s.ItemCount</td>
+                            <td class="text-end">Rs @s.TotalAmount.ToString("N2")</td>
+                            <td class="text-end">
+                                <a asp-action="Invoice" asp-route-id="@s.Id" class="btn btn-sm btn-outline-primary">View</a>
+                            </td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+
+            <partial name="_Pager" model="pager" />
+        }
+    </div>
+</div>

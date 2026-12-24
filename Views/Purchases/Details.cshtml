@@ -1,0 +1,52 @@
+﻿@model Pharma_Track.ViewModels.Purchases.PurchaseDetailsViewModel
+@{
+    ViewData["Title"] = "Purchase #" + Model.Id;
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h2 mb-0">Purchase #@Model.Id</h1>
+        <a asp-action="Index" class="btn btn-outline-primary">Back to list</a>
+    </div>
+
+    <div class="login-card p-4 mb-3">
+        <div class="row g-3">
+            <div class="col-md-3"><div class="small text-muted-custom">Date</div><div class="fw-semibold">@Model.PurchaseDate.ToString("dd MMM yyyy")</div></div>
+            <div class="col-md-3"><div class="small text-muted-custom">Supplier</div><div class="fw-semibold">@Model.SupplierName</div></div>
+            <div class="col-md-3"><div class="small text-muted-custom">Recorded by</div><div class="fw-semibold">@Model.RecordedBy</div></div>
+            <div class="col-md-3"><div class="small text-muted-custom">Total cost</div><div class="fw-semibold">Rs @Model.TotalCost.ToString("N2")</div></div>
+        </div>
+    </div>
+
+    <div class="login-card p-3">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Medicine</th>
+                        <th>Batch</th>
+                        <th>Expiry</th>
+                        <th class="text-end">Purchased</th>
+                        <th class="text-end">Remaining</th>
+                        <th class="text-end">Cost</th>
+                        <th class="text-end">Line total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var l in Model.Lines)
+                    {
+                        <tr>
+                            <td>@l.MedicineName</td>
+                            <td>@l.BatchNumber</td>
+                            <td>@l.ExpiryDate.ToString("dd MMM yyyy") <partial name="_ExpiryBadge" model="l.ExpiryDate" /></td>
+                            <td class="text-end">@l.QuantityPurchased</td>
+                            <td class="text-end">@l.QuantityRemaining</td>
+                            <td class="text-end">Rs @l.CostPrice.ToString("N2")</td>
+                            <td class="text-end">Rs @l.LineTotal.ToString("N2")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

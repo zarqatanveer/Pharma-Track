@@ -1,0 +1,88 @@
+﻿@model Pharma_Track.ViewModels.Purchases.PurchaseCreateViewModel
+@using Pharma_Track.ViewModels.Purchases
+@{
+    ViewData["Title"] = "New purchase";
+}
+
+<div class="container py-4">
+    <h1 class="h2 mb-4">New purchase</h1>
+
+    @if (!Model.Suppliers.Any())
+    {
+        <div class="alert alert-warning">
+            You need a supplier first. <a asp-controller="Suppliers" asp-action="Create">Add a supplier</a>.
+        </div>
+    }
+    else if (!Model.Medicines.Any())
+    {
+        <div class="alert alert-warning">
+            There are no active medicines. <a asp-controller="Medicines" asp-action="Create">Add a medicine</a>.
+        </div>
+    }
+    else
+    {
+        <form asp-action="Create" method="post" id="purchase-form">
+            <div asp-validation-summary="All" class="alert alert-danger mb-3"></div>
+
+            <div class="login-card p-4 mb-3">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label asp-for="SupplierId" class="form-label fw-semibold"></label>
+                        <select asp-for="SupplierId" asp-items="Model.Suppliers" class="form-select" required>
+                            <option value="">Select supplier</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="PurchaseDate" class="form-label fw-semibold"></label>
+                        <input asp-for="PurchaseDate" type="date" class="form-control" required />
+                    </div>
+                </div>
+            </div>
+
+            <div class="login-card p-3 mb-3">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h2 class="h5 mb-0">Medicines received</h2>
+                    <button type="button" id="add-line" class="btn btn-outline-primary btn-sm">Add line</button>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Medicine</th>
+                                <th>Batch no.</th>
+                                <th>Expiry</th>
+                                <th>Qty</th>
+                                <th>Cost price</th>
+                                <th class="text-end">Line total</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="lines-body">
+                            @for (int i = 0; i < Model.Lines.Count; i++)
+                            {
+                                <partial name="_PurchaseLine"
+                                         model="@(new PurchaseLineRowViewModel { Index = i.ToString(), Line = Model.Lines[i], Medicines = Model.Medicines })" />
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="text-end fw-semibold fs-5 mt-3">Total: Rs <span id="purchase-total">0.00</span></div>
+            </div>
+
+            <template id="line-template">
+                <partial name="_PurchaseLine"
+                         model="@(new PurchaseLineRowViewModel { Index = "__i__", Line = new PurchaseLineViewModel(), Medicines = Model.Medicines })" />
+            </template>
+
+            <button type="submit" class="btn btn-primary">Save purchase</button>
+            <a asp-action="Index" class="btn btn-outline-primary ms-2">Cancel</a>
+        </form>
+    }
+</div>
+
+@section Scripts {
+    <script src="~/js/purchase-form.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,24 @@
+﻿@model Pharma_Track.ViewModels.Shared.PagerViewModel
+
+@if (Model.TotalPages > 1)
+{
+    int start = Math.Max(1, Model.Page - 2);
+    int end = Math.Min(Model.TotalPages, Model.Page + 2);
+
+    <nav aria-label="Pagination">
+        <ul class="pagination pagination-sm mb-0">
+            <li class="page-item @(Model.Page <= 1 ? "disabled" : "")">
+                <a class="page-link" asp-action="@Model.Action" asp-all-route-data="Model.RouteFor(Model.Page - 1)">Previous</a>
+            </li>
+            @for (int p = start; p <= end; p++)
+            {
+                <li class="page-item @(p == Model.Page ? "active" : "")">
+                    <a class="page-link" asp-action="@Model.Action" asp-all-route-data="Model.RouteFor(p)">@p</a>
+                </li>
+            }
+            <li class="page-item @(Model.Page >= Model.TotalPages ? "disabled" : "")">
+                <a class="page-link" asp-action="@Model.Action" asp-all-route-data="Model.RouteFor(Model.Page + 1)">Next</a>
+            </li>
+        </ul>
+    </nav>
+}
